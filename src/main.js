@@ -20,6 +20,7 @@ const target = { ...initial, slide: 0 }
 const pose = { ...target }
 const views = {
   front: [0, 0], back: [Math.PI, 0], top: [0, Math.PI / 2 - .16],
+  dpad: [0, -.12], plate: [Math.PI, .09],
   bottom: [0, -Math.PI / 2 + .14], left: [Math.PI / 2 - .08, 0], right: [-Math.PI / 2 + .08, 0]
 }
 const stage = new Group()
@@ -34,7 +35,7 @@ const clockFace = new MeshStandardMaterial({
 })
 let renderer, lighting, current, slider, display, blank
 let spinning = false, illuminated = true, request = 0, pending = 0, prev = 0
-let width, height, offset, span
+let width, height, offset, span, preset
 let dial = false
 
 function schedule() {
@@ -63,6 +64,7 @@ function draw(time) {
     clock.update(dial)
   }
   stage.rotation.set(pose.pitch, pose.yaw, pose.roll, 'ZXY')
+  document.body.classList.toggle('closeup', pose.zoom > 1.7)
   camera.zoom = pose.zoom
   camera.setViewOffset(width, height, -pose.x * span, offset - pose.y * span, width, height)
   lighting.render()
@@ -81,7 +83,27 @@ function resize() {
   const h = Math.max(.112 / maxHeight, .138 * height / (width * maxWidth))
   span = .128 * height / h
   camera.position.z = h / (2 * Math.tan(MathUtils.degToRad(camera.fov / 2)))
+  if (preset) frameView(preset)
   schedule()
+}
+
+function frameView(name) {
+  target.x = target.y = 0
+  target.zoom = 1
+  const landscape = height <= 540 && width > height
+  if (name === 'top' || name === 'bottom') {
+    target.zoom = Math.min(1.55, (landscape ? .72 : .85) * width / span)
+  } else if (name === 'left' || name === 'right') {
+    target.zoom = Math.min(1.05 * height / span, 1.65)
+  } else if (name === 'dpad') {
+    target.zoom = Math.min(2.15 * height / span, 2.85 * width / span)
+    target.x = target.zoom * .284
+    target.y = -target.zoom * .267
+  } else if (name === 'plate') {
+    target.zoom = Math.min(3.55, 2.92 * width / span)
+    target.x = target.zoom * .21
+    target.y = target.zoom * .288
+  }
 }
 
 function closeMenus() {
@@ -99,6 +121,10 @@ function toggleSlide(value = 1 - target.slide) {
 
 function spin(on) {
   spinning = on
+  if (on && target.zoom > 1.7) {
+    preset = null
+    frameView()
+  }
   if (on && Math.abs(target.pitch) > 1.2) target.pitch = -.23
   $('#spin').setAttribute('aria-pressed', String(on))
   schedule()
@@ -112,10 +138,8 @@ function pointAt(name) {
   target.yaw = pose.yaw + Math.atan2(Math.sin(delta), Math.cos(delta))
   target.pitch = pitch
   target.roll = name ? 0 : initial.roll
-  target.x = target.y = 0
-  target.zoom = 1
-  if (name === 'top' || name === 'bottom') target.zoom = Math.min(1.3, .85 * width / span)
-  if (name === 'left' || name === 'right') target.zoom = Math.min(1.05 * height / span, 1.65)
+  preset = name
+  frameView(name)
   toggleSlide(['top', 'left', 'right'].includes(name) ? 1 : 0)
   const url = new URL(location.href)
   if (name) url.searchParams.set('view', name)
@@ -127,6 +151,7 @@ function pointAt(name) {
 // Anchor a zoom at the cursor or the midpoint of a pinch. Pan values are
 // fractions of the console width so they survive a viewport rotation.
 function zoom(factor, x = width / 2, y = height / 2 - offset, dx = 0, dy = 0) {
+  preset = null
   const next = MathUtils.clamp(target.zoom * factor, .65, 5)
   const k = next / target.zoom
   const limit = Math.max(0, next - 1) * .55
@@ -179,6 +204,7 @@ function interactions() {
     } else if (pan) {
       zoom(1, x, y, x-last.x, y-last.y)
     } else if (!tap) {
+      preset = null
       const rate = 4.7 / Math.min(innerWidth, innerHeight) / Math.max(1, pose.zoom * .68)
       target.yaw += (x - last.x) * rate
       target.pitch = MathUtils.clamp(target.pitch + (y - last.y) * rate, -Math.PI/2, Math.PI/2)

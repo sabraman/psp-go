@@ -14,13 +14,13 @@ I made this model with GPT-6.3 Astra for my [PSP book reader](https://github.com
 | [Pearl White](https://pspgo.sabraman.art/?finish=white) | [Blender](https://pspgo.sabraman.art/models/psp-go-white.blend) | [GLB](https://pspgo.sabraman.art/models/psp-go-white.glb) |
 | [My PSP Go](https://pspgo.sabraman.art/?finish=personal&view=back) | [Blender](https://pspgo.sabraman.art/models/psp-go-personal.blend) | [GLB](https://pspgo.sabraman.art/models/psp-go-personal.glb) |
 
-Mine is a white PSP Go with amber grips and a worn analog stick. The label behind the screen is gone. Slide it open and look at the top left of the exposed plate to find the chipped circle and two pinholes.
+Mine is a white PSP Go with amber grips and a worn analog stick. The label behind the screen is gone. Look at the [top left of the exposed plate](https://pspgo.sabraman.art/?finish=personal&view=plate) to find the chipped circle and two pinholes.
 
 Each [source file](public/models) has a separate slider and a blank display for your own artwork. The standard models have simplified labels. All three cover the exterior only. See [editing and export instructions](model/README.md) to change a part, add a screen texture or rebuild the models from Python.
 
 ## Viewer
 
-Drag to rotate. Scroll or pinch to zoom in on a detail. Use two fingers, Shift-drag or right-drag to pan. Tap the display to toggle the clock. Close the slider to switch to an analog dial. The cube opens six camera presets. Choose a finish and a preset, then copy the URL to share that view.
+Drag to rotate. Scroll or pinch to zoom in on a detail. Use two fingers, Shift-drag or right-drag to pan. Tap the display to toggle the clock. Close the slider to switch to an analog dial. The cube opens six camera angles and two close-ups. Choose a finish and a preset, then copy the URL to share that view.
 
 With the canvas focused, use the arrow keys to rotate, **+** and **−** to zoom, **Space** to slide, **Enter** to toggle the display and **R** to reset.
 

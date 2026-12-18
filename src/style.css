@@ -46,6 +46,8 @@ main::before {
 #poster { width:min(111.11dvh,103.8vw);position:absolute }
 #scene { position: absolute; inset:0; width:100%;height:100%; touch-action: none; cursor: grab; outline-offset: -3px }
 #scene:active {cursor:grabbing}
+.closeup #scene {mask-image:linear-gradient(to bottom, #0003, black min(16%,110px), black calc(100% - min(16%,120px)), #0003)}
+.closeup .finish, .closeup .credit, .closeup .source, .closeup h1 {filter:drop-shadow(0 1px 5px #0e0107aa)}
 .icons,.sr { width:1px; height:1px; position:absolute; overflow:hidden; clip-path: inset(100%) }
 .icon { width: 21px; height: 21px; stroke: currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.75 }
 header, footer {
@@ -205,10 +207,12 @@ dialog .fine {color:#d7c6d0;font-size:14px}
   .controls {position:absolute;gap:0}
   #angles {left:auto;right:60px;bottom:0;transform:none}
   #slider {width:44px}
+  .closeup #scene {mask-image:linear-gradient(to right,#0003,black 22%,black 78%,#0003)}
 }
 #download-finish {padding:9px 14px;font-weight:650;font-size:17px}
 @media (max-width:460px) and (orientation:portrait) {
   #finish {display:block;position:absolute;left:1px;bottom:40px;width:115px;text-align:center;margin:0;font-size:12px}
   footer {row-gap:31px}
   #status {top:65%}
+  .closeup #scene {mask-image:linear-gradient(to bottom,#0003,black 92px,black calc(100% - 190px),#0003 94%)}
 }
