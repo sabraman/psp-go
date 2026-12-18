@@ -1,0 +1,12 @@
+node_modules
+dist
+.vercel
+*.blend[0-9]*
+.DS_Store
+*.log
+.env*
+__pycache__
+.venv
+.ruff_cache
+
+/public/models/view*.glb

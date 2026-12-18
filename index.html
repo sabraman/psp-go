@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PSP Go in 3D · sabraman</title>
+  <meta name="description" content="Rotate a PSP Go, slide the screen and switch finishes. Download the editable Blender model or a GLB for your own scene.">
+  <meta name="theme-color" content="#100911">
+  <meta property="og:title" content="PSP Go in 3D">
+  <meta property="og:description" content="An interactive PSP Go model by sabraman. Available as .blend and .glb.">
+  <meta property="og:image" content="https://pspgo.sabraman.art/preview.jpg">
+  <meta property="og:url" content="https://pspgo.sabraman.art/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pspgo.sabraman.art/">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></symbol>
+    <symbol id="cycle" viewBox="0 0 24 24"><path d="M3 5v5h5m13 9v-5h-5M3 10a9 9 0 0 1 16-3M5 17a9 9 0 0 0 16-3"/></symbol>
+    <symbol id="restore" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+    <symbol id="slide" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="12" rx="3"/><path d="M3 17.5v.5a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-.5"/></symbol>
+    <symbol id="closed" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <main>
+    <div id="floor"></div>
+    <div class="frame"><img id="poster" src="/poster.webp" alt="Black PSP Go with the screen slid open"></div>
+    <canvas id="scene" tabindex="0" aria-label="PSP Go 3D model" aria-describedby="help"></canvas>
+    <p id="help" class="sr">Drag or use the arrow keys to rotate. Pinch or scroll to zoom. Drag with two fingers or hold Shift and drag to pan. Press Space to slide, Enter to toggle the clock and R to reset.</p>
+    <header>
+      <h1 aria-label="PSP Go">
+        <svg viewBox="0 0 201 36" role="img" aria-label="PSP Go" class="wordmark">
+          <path d="M1 4h41v12H2v12 M50 27h20V4h20 M98 4h41v12H99v12" fill="none" stroke="currentColor" stroke-width="2.65"/>
+          <path d="M170 17a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0v7.5c0 10.1-9.9 12.6-16.3 7.7M197.5 17a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round"/>
+        </svg>
+      </h1>
+      <div class="actions">
+        <a class="source" aria-label="View on GitHub" href="https://github.com/sabraman/psp-go" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.57.11.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.34.95.11-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.77.12 3.06a4.49 4.49 0 0 1 1.18 3.1c0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.2.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <details id="downloads">
+          <summary><svg class="icon"><use href="#download"/></svg>Download</summary>
+          <div class="menu">
+            <p id="download-finish">Piano Black</p>
+            <a href="/models/psp-go.blend" download><span>Blender source<small>.blend</small></span><svg class="icon"><use href="#download"/></svg></a>
+            <a href="/models/psp-go.glb" download><span>3D model<small>.glb</small></span><svg class="icon"><use href="#download"/></svg></a>
+            <a class="license" href="https://github.com/sabraman/psp-go/blob/main/public/models/LICENSE.md" target="_blank" rel="noopener">Model license · CC BY 4.0 ↗</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <p role="status" id="status">Loading 3D model…</p>
+    <footer>
+      <div class="finish" role="group" aria-label="Finish">
+        <button data-finish="black" id="black" aria-label="Piano Black" aria-pressed="true" disabled></button>
+        <button data-finish="white" id="white" aria-label="Pearl White" aria-pressed="false" disabled></button>
+        <button data-finish="personal" id="personal" aria-label="My PSP Go" aria-pressed="false" disabled></button>
+        <span id="finish" aria-live="polite">Piano Black</span>
+      </div>
+      <div class="controls" role="group" aria-label="Model controls">
+        <button id="slider" disabled><svg class="icon"><use href="#slide"/></svg><span>Close slider</span></button>
+        <button id="views" aria-label="Camera views" aria-expanded="false" aria-controls="angles" disabled>
+          <svg class="icon" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
+        </button>
+        <div id="angles" class="menu" hidden>
+          <button data-view="front">Front</button><button data-view="back">Back</button>
+          <button data-view="top">Top edge</button><button data-view="bottom">Bottom</button>
+          <button data-view="left">Left</button><button data-view="right">Right</button>
+        </div>
+        <button id="spin" aria-label="Auto-rotate" aria-pressed="false" disabled><svg class="icon"><use href="#cycle"/></svg></button>
+        <button id="reset" aria-label="Reset view" disabled><svg class="icon"><use href="#restore"/></svg></button>
+        <button id="full" aria-label="Full screen" hidden><svg class="icon"><use href="#expand"/></svg></button>
+      </div>
+      <div class="credit">
+        <div><a href="https://sabraman.art" target="_blank" rel="noopener">sabraman</a><span>Made with GPT-6.3 Astra</span></div>
+        <button id="about" aria-label="About the model"><svg class="icon"><use href="#info"/></svg></button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button></form>
+    <h2 id="title">PSP Go</h2>
+    <p>I made this model with GPT-6.3 Astra to illustrate my <a href="https://github.com/sabraman/psp-book-reader">PSP book reader</a>. I used photos and Sony’s published dimensions to match the shell and controls.</p>
+    <p>Drag to rotate. Scroll or pinch to zoom. To move around a detail, drag with two fingers or hold Shift and drag. Close the slider to see the analog clock. Tap the display to turn it on or off.</p>
+    <p>Choose <b>My PSP Go</b> to see my own console, with amber grips and a small chip on the plate behind the screen. Each download matches the selected finish and leaves the display blank for your own texture.</p>
+    <p class="fine">An unofficial model of the PSP-N1000. The electronics and internal mechanism are omitted. Sony and PlayStation marks belong to their owners.</p>
+    <a href="https://github.com/sabraman/psp-go#license">Credits and licenses ↗</a>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
